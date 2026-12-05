@@ -17,4 +17,10 @@ for sub_name , cost_price , day_count in zip(sub_names , cost_prices , day_count
     yearly_cost = (cost_price * payments_per_year)
     total_yearly_cost.append(yearly_cost)
     print(sub_name , "costs" , cost_price , "every" , day_count , "days", "you have a total of", round(payments_per_year , 2) , "payments per year", "the yearly cost is", round(yearly_cost , 2))
+    if yearly_cost > 500:
+        print("Very expensive subscription, consider cancelling it")
+    elif yearly_cost > 50:
+        print("This subscription is moderately priced")
+    else:
+        print("This subscription is very cheap")
 print("the total yearly costs for all of your subscriptions will be" , round(sum(total_yearly_cost) , 2))
