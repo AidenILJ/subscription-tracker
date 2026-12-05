@@ -4,14 +4,14 @@ cost_prices = []
 day_counts = []
 total_yearly_cost = []
 answer = "yes"
-while answer == "yes":
+while answer in ["yes", "y"]:
     name = input("What is the name of your subscription? ")
     price = float(input("what is the cost of your subscription? "))
     count = int(input("how many days are in between your next payment? "))
     sub_names.append(name)
     cost_prices.append(price)
     day_counts.append(count)
-    answer = input("Do you want to add another subscription? (yes/no) ")
+    answer = input("Do you want to add another subscription? (yes/no) ") .lower()
 for sub_name , cost_price , day_count in zip(sub_names , cost_prices , day_counts):
     payments_per_year = 365/day_count
     yearly_cost = (cost_price * payments_per_year)
