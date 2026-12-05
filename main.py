@@ -1,0 +1,20 @@
+print("Subscription tracker starting...")
+sub_names = []
+cost_prices = []
+day_counts = []
+total_yearly_cost = []
+answer = "yes"
+while answer == "yes":
+    name = input("What is the name of your subscription? ")
+    price = float(input("what is the cost of your subscription? "))
+    count = int(input("how many days are in between your next payment? "))
+    sub_names.append(name)
+    cost_prices.append(price)
+    day_counts.append(count)
+    answer = input("Do you want to add another subscription? (yes/no) ")
+for sub_name , cost_price , day_count in zip(sub_names , cost_prices , day_counts):
+    payments_per_year = 365/day_count
+    yearly_cost = (cost_price * payments_per_year)
+    total_yearly_cost.append(yearly_cost)
+    print(sub_name , "costs" , cost_price , "every" , day_count , "days", "you have a total of", round(payments_per_year , 2) , "payments per year", "the yearly cost is", round(yearly_cost , 2))
+print("the total yearly costs for all of your subscriptions will be" , round(sum(total_yearly_cost) , 2))
