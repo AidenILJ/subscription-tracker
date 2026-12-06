@@ -29,6 +29,9 @@ while answer in ["yes", "y"]:
     cost_prices.append(price)
     day_counts.append(count)
     answer = input("Do you want to add another subscription? (yes/no) ") .lower()
+with open("subcriptions.txt", "w") as file:
+    for n, p, d in zip(sub_names , cost_prices , day_counts):
+        file.write(n + "," + str(p) + "," + str(d) + "\n")
 for sub_name , cost_price , day_count in zip(sub_names , cost_prices , day_counts):
     payments_per_year = 365/day_count
     yearly_cost = (cost_price * payments_per_year)
