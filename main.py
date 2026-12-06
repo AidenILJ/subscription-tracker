@@ -20,6 +20,18 @@ sub_names = []
 cost_prices = []
 day_counts = []
 total_yearly_cost = []
+try:
+    with open("subscriptions.txt", "r") as file:
+        for line in file:
+           line = line.strip().split(",")
+           n = line[0]
+           p = float(line[1])
+           d = int(line[2])
+           sub_names.append(n)
+           cost_prices.append(p)
+           day_counts.append(d)
+except FileNotFoundError:
+    pass
 answer = "yes"
 while answer in ["yes", "y"]:
     name = input("What is the name of your subscription? ")
@@ -29,7 +41,7 @@ while answer in ["yes", "y"]:
     cost_prices.append(price)
     day_counts.append(count)
     answer = input("Do you want to add another subscription? (yes/no) ") .lower()
-with open("subcriptions.txt", "w") as file:
+with open("subscriptions.txt", "w") as file:
     for n, p, d in zip(sub_names , cost_prices , day_counts):
         file.write(n + "," + str(p) + "," + str(d) + "\n")
 for sub_name , cost_price , day_count in zip(sub_names , cost_prices , day_counts):
