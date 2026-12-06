@@ -6,8 +6,21 @@ total_yearly_cost = []
 answer = "yes"
 while answer in ["yes", "y"]:
     name = input("What is the name of your subscription? ")
-    price = float(input("what is the cost of your subscription? "))
-    count = int(input("how many days are in between your next payment? "))
+    while True:
+        try:
+             price = float(input("what is the cost of your subscription? "))
+             break
+        except ValueError:
+            print("please enter a valid number!")
+    while True:
+        try:
+            count = int(input("how many days are in between your next payment? "))
+            if count < 1:
+                print("Please enter a valid number!")
+            else:
+                break
+        except ValueError:
+            print("Only enter numbers!")
     sub_names.append(name)
     cost_prices.append(price)
     day_counts.append(count)
